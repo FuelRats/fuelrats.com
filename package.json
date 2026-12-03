@@ -45,7 +45,7 @@
     "date-fns": "^4.4.0",
     "date-fns-tz": "^3.2.0",
     "flux-standard-action": "^2.1.2",
-    "http-proxy-middleware": "^4.2.0",
+    "http-proxy-middleware": "^4.2.2",
     "immer": "^11.2.7",
     "ip6addr": "^0.2.5",
     "js-cookie": "^3.0.8",
