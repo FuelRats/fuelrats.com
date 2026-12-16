@@ -37,7 +37,7 @@ export const getRat = (id) => {
 }
 
 
-export const createRat = (data) => {
+export const createRat = (user, data) => {
   return frApiRequest(
     actionTypes.rats.create,
     {
@@ -46,7 +46,10 @@ export const createRat = (data) => {
       data: createRequestBody('rats', data),
     },
     createsRelationship(
-      defineRelationship(data.relationships?.user?.data, { rats: [RESOURCE] }),
+      defineRelationship(
+        { type: 'users', id: user.id },
+        { rats: [RESOURCE] },
+      ),
     ),
   )
 }

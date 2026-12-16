@@ -2,7 +2,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import clsx from 'clsx'
 import { isError } from 'flux-standard-action'
 import { useCallback, useState } from 'react'
-import { useDispatch } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 
 import CMDRFieldset from '~/components/Fieldsets/CMDRFieldset'
 import ExpansionFieldset from '~/components/Fieldsets/ExpansionFieldset'
@@ -10,6 +10,7 @@ import SelectFieldset from '~/components/Fieldsets/SelectFieldset'
 import ApiErrorBox from '~/components/MessageBox/ApiErrorBox'
 import useForm from '~/hooks/useForm'
 import { createRat } from '~/store/actions/rats'
+import { selectUserById, withCurrentUserId } from '~/store/selectors'
 import friendlyApiError from '~/util/friendlyApiError'
 import getResponseError from '~/util/getResponseError'
 
@@ -27,6 +28,7 @@ const initialState = {
 
 function AddRatForm () {
   const dispatch = useDispatch()
+  const user = useSelector(withCurrentUserId(selectUserById))
   const [formOpen, setFormOpen] = useState(false)
   const [error, setError] = useState(null)
   const handleToggleForm = useCallback(() => {
@@ -39,7 +41,7 @@ function AddRatForm () {
 
   const onSubmit = async ({ name, platform, expansion }) => {
     setError(null)
-    const response = await dispatch(createRat({
+    const response = await dispatch(createRat(user, {
       attributes: {
         name: name.trim(),
         platform,
