@@ -40,12 +40,12 @@
     "@simplewebauthn/browser": "^14.0.0",
     "@stripe/react-stripe-js": "^7.0.0",
     "@stripe/stripe-js": "^10.1.0",
-    "axios": "^1.20.0",
+    "axios": "^1.22.0",
     "clsx": "^2.1.1",
     "date-fns": "^4.4.0",
     "date-fns-tz": "^3.2.0",
     "flux-standard-action": "^2.1.2",
-    "http-proxy-middleware": "^4.2.0",
+    "http-proxy-middleware": "^4.2.2",
     "immer": "^11.2.7",
     "ip6addr": "^0.2.5",
     "js-cookie": "^3.0.8",
@@ -118,6 +118,8 @@
     "not IE 11"
   ],
   "overrides": {
-    "immer": "^11.2.7"
+    "immer": "^11.2.7",
+    "cross-spawn": "^7.1.1",
+    "postcss-selector-parser": "^7.1.8"
   }
 }
